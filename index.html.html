@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CheckedIn | Find your next opportunity</title>
+<style>
+:root{--navy:#18324b;--blue:#2f78a5;--teal:#9bd2dc;--yellow:#f5d65e;--bg:#f5f8fa;--ink:#243746;--muted:#687887;--line:#dce5eb;--white:#fff;--pale:#edf5f8;--green:#e5f3eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:#fff;padding:15px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #10263820}
+.brand{font-size:25px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--teal)}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button{background:transparent;color:#eaf3f7;border:0;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px}nav button.active,nav button:hover{background:#31516c}
+main{max-width:1120px;margin:28px auto;padding:0 22px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#18324b,#2d6688);color:white;border-radius:18px;padding:35px;display:grid;grid-template-columns:1.4fr .8fr;gap:22px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:bold;color:#b8e0e4}.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:9px 0 12px}.hero p{color:#e0edf2;max-width:560px;margin:0 0 20px}
+.search{display:flex;gap:8px;background:#fff;padding:7px;border-radius:10px;max-width:570px}.search input{flex:1;min-width:0;border:0;outline:0;padding:9px;font-size:14px}.primary,.search button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;cursor:pointer}.secondary{background:#fff;color:var(--navy);border:1px solid #cbd9e1;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:bold}
+.hero-note{background:#ffffff16;border:1px solid #ffffff35;border-radius:14px;padding:20px}.hero-note strong{font-size:17px}.hero-note p{font-size:13px;margin:8px 0 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;flex-direction:column;min-height:230px;box-shadow:0 2px 8px #18324b08}.tag{font-size:11px;font-weight:bold;color:#28698a;background:var(--pale);border-radius:20px;padding:5px 9px;align-self:flex-start}.card h3{font-size:17px;margin:12px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0 0 13px}.meta{font-size:12px;color:#536777;margin-top:auto;padding-top:8px}.card-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.card-actions button{border:1px solid #cbd9e1;background:white;border-radius:8px;padding:8px 11px;cursor:pointer;font-size:12px}.card-actions button.save{background:var(--navy);color:white;border-color:var(--navy)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filter{border:1px solid var(--line);background:white;color:var(--ink);border-radius:20px;padding:7px 13px;cursor:pointer}.filter.active{background:var(--pale);border-color:#8bb6ca;color:var(--navy);font-weight:bold}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}.panel h3{margin:0 0 12px}.event-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line)}.datebox{background:var(--pale);border-radius:10px;text-align:center;padding:8px 11px;min-width:52px;color:var(--navy);font-size:22px}.event-row small{color:var(--muted)}.event-row button{margin-left:auto}
+.profile-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:block;margin:12px 0}.field span{display:block;font-size:12px;font-weight:bold;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}.field textarea{min-height:85px;resize:vertical}
+.notice{background:#fff8e8;border:1px solid #f1dfb5;color:#745a25;padding:12px 14px;border-radius:10px;font-size:12px;margin-top:18px}.success{background:var(--green);color:#286044;border:1px solid #c9e4d4;padding:11px;border-radius:9px;font-size:13px;margin-top:12px}.empty{color:var(--muted);padding:25px;text-align:center;background:white;border:1px dashed var(--line);border-radius:12px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0c1e2dcc;z-index:30;padding:20px;align-items:center;justify-content:center}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px;position:relative}.close{position:absolute;right:16px;top:13px;border:0;background:#edf2f5;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:20px}.modal h2{margin:12px 35px 8px 0}.modal p{color:var(--muted)}.steps{display:grid;gap:12px}.step{display:flex;gap:12px;padding:12px;background:#f5f8fa;border-radius:10px}.num{background:var(--navy);color:white;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;flex:none;font-weight:bold}
+footer{max-width:1120px;margin:35px auto 20px;padding:18px 22px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding:25px}.grid{grid-template-columns:1fr 1fr}.profile-layout{grid-template-columns:1fr}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.search{flex-direction:column}.search button{width:100%}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Checked<span>In</span></div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="explore">Explore</button>
+    <button data-page="calendar">My Calendar</button>
+    <button data-page="host">Host an Event</button>
+    <button data-page="profile">My Profile</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Your student opportunity hub</div>
+      <h1>Find your people.<br>Find your next opportunity.</h1>
+      <p>Discover clubs, school events, and ways to volunteer—all in one place. CheckedIn helps students find ways to get involved.</p>
+      <div class="search"><input id="homeSearch" placeholder="Search clubs, events, volunteering…" aria-label="Search opportunities"><button onclick="searchFromHome()">Explore</button></div>
+    </div>
+    <div class="hero-note"><strong>More involved, less searching.</strong><p>Browse opportunities, read the details, save events, and keep track of what interests you.</p><p><button class="secondary" onclick="openTutorial()">How to use CheckedIn</button></p></div>
+  </div>
+  <div class="section-head"><div><h2>Featured opportunities</h2><p>Explore a few ways to get involved.</p></div><button class="primary" onclick="showPage('explore')">See all opportunities</button></div>
+  <div class="grid" id="featured"></div>
+  <div class="notice">Prototype disclosure: Listings are fictional examples for demonstration. They are not confirmed school events or open volunteer positions.</div>
+</section>
+<section id="explore" class="page">
+  <div class="section-head"><div><h2>Explore opportunities</h2><p>Search listings, read details, and save the ones that interest you.</p></div><button class="secondary" onclick="openTutorial()">View tutorial</button></div>
+  <div class="search" style="border:1px solid var(--line);max-width:none"><input id="exploreSearch" placeholder="Search by name, interest, or keyword…" aria-label="Search all opportunities" oninput="renderExplore()"><button onclick="document.getElementById('exploreSearch').value='';renderExplore()">Clear</button></div>
+  <div class="filters">
+    <button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Club">Clubs</button><button class="filter" data-filter="Volunteer">Volunteering</button><button class="filter" data-filter="Event">Events</button>
+  </div>
+  <div class="grid" id="allListings"></div>
+  <div class="notice">A real launch would require schools and organizations to verify listings, dates, locations, and availability.</div>
+</section>
+<section id="calendar" class="page">
+  <div class="section-head"><div><h2>My Calendar</h2><p>Your saved opportunities, all in one place.</p></div><button class="secondary" onclick="showPage('explore')">Find opportunities</button></div>
+  <div class="panel"><h3>Saved opportunities</h3><div id="savedList"></div></div>
+  <p style="font-size:12px;color:var(--muted)">Saved items are stored in this browser for this prototype. They are not synced to an account or external calendar.</p>
+</section>
+<section id="host" class="page">
+  <div class="section-head"><div><h2>Host an opportunity</h2><p>A concept for clubs and community organizations to share activities.</p></div></div>
+  <div class="profile-layout">
+    <div class="panel">
+      <h3>Submit a sample listing</h3>
+      <label class="field"><span>Organization or event name</span><input id="hostName" placeholder="e.g. Community Service Club"></label>
+      <label class="field"><span>Type</span><select id="hostType"><option>Club</option><option>Volunteer</option><option>Event</option></select></label>
+      <label class="field"><span>Date or schedule</span><input id="hostWhen" placeholder="e.g. Thursday after school"></label>
+      <label class="field"><span>Location</span><input id="hostWhere" placeholder="e.g. School library"></label>
+      <label class="field"><span>What should students know?</span><textarea id="hostDesc" placeholder="Describe the opportunity, who can join, and how to participate."></textarea></label>
+      <button class="primary" onclick="submitListing()">Preview submission</button>
+      <div id="hostMessage" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <h3>How hosting would work</h3>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><b>Submit</b><br><small>Club leaders or organizations provide event information.</small></div></div>
+        <div class="step"><div class="num">2</div><div><b>Review</b><br><small>A school or platform administrator checks the listing.</small></div></div>
+        <div class="step"><div class="num">3</div><div><b>Discover</b><br><small>Approved opportunities become visible to students.</small></div></div>
+      </div>
+      <div class="notice">This form creates a local preview only. It does not publish, send, or verify an event.</div>
+    </div>
+  </div>
+</section>
+<section id="profile" class="page">
+  <div class="section-head"><div><h2>My Profile</h2><p>A simple student profile to start personalizing discovery.</p></div></div>
+  <div class="profile-layout">
+    <div class="panel">
+      <h3>Student information</h3>
+      <label class="field"><span>Display name</span><input id="studentName" placeholder="e.g. Alex"></label>
+      <label class="field"><span>School (optional)</span><input id="studentSchool" placeholder="Your school"></label>
+      <label class="field"><span>Interests</span><textarea id="studentInterests" placeholder="e.g. debate, art, community service"></textarea></label>
+      <button class="primary" onclick="saveProfile()">Save profile</button><p id="profileMessage" style="font-size:12px;color:#27704f"></p>
+    </div>
+    <div class="panel">
+      <h3>Why create a profile?</h3>
+      <p style="color:var(--muted);font-size:14px">In a future version, students could use their interests to find relevant clubs and opportunities. For now, this form demonstrates the profile idea.</p>
+      <div class="notice">This is a local classroom prototype. Avoid entering private information.</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>CheckedIn · Student opportunity hub · Interactive classroom prototype · Sample information only</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
+  <div class="modal"><button class="close" onclick="closeModal()" aria-label="Close">×</button><div id="modalContent"></div></div>
+</div>
+
+<script>
+const listings=[
+{id:1,type:"Club",name:"Debate & Public Speaking Club",desc:"Practice making arguments, discussing current issues, and building confidence.",when:"Thursdays · 3:15 PM",where:"Sample school listing",details:"A welcoming space to practice public speaking, discuss current issues, and learn argumentation. New members can attend an introductory meeting. Contact the club advisor for confirmed meeting information.",icon:"💬"},
+{id:2,type:"Volunteer",name:"Community Food Pantry",desc:"Help organize donations and support a local community resource.",when:"Saturday · 10:00 AM",where:"Community opportunity example",details:"Students can learn about food access and help with organizing donated items. A real listing would include age requirements, registration instructions, supervisor contact information, and confirmed availability.",icon:"🤝"},
+{id:3,type:"Event",name:"Student Activities Fair",desc:"Explore student organizations and meet people with similar interests.",when:"September · Date to be confirmed",where:"School campus example",details:"Visit club tables, ask questions, and learn how to join student organizations. This sample event demonstrates the type of information a listing should provide.",icon:"🎟️"},
+{id:4,type:"Club",name:"Creative Arts Collective",desc:"Connect with students interested in art, design, photography, and creativity.",when:"Tuesdays · After school",where:"Sample school listing",details:"A student group for sharing creative projects, learning new skills, and collaborating. Check with the organization for meeting details.",icon:"🎨"},
+{id:5,type:"Volunteer",name:"Neighborhood Cleanup",desc:"Join a student group for a community clean-up activity.",when:"Sunday · Schedule to be confirmed",where:"Community opportunity example",details:"A community service activity focused on caring for shared public spaces. A real listing would include safety guidance, adult supervision, meeting location, and sign-up details.",icon:"🌱"},
+{id:6,type:"Event",name:"College & Career Panel",desc:"Hear students and guest speakers discuss education and career paths.",when:"October · Date to be confirmed",where:"School event example",details:"A panel where students can hear about different education and career paths and prepare questions for guest speakers. Confirm the date and guest list with the host school.",icon:"🎓"},
+{id:7,type:"Club",name:"Mock Trial Club",desc:"Explore courtroom roles, legal reasoning, teamwork, and public speaking.",when:"Biweekly · Sample schedule",where:"Sample school listing",details:"Students learn about the legal system through case materials, team preparation, and simulated courtroom activities. No prior experience is required in this sample listing.",icon:"⚖️"},
+{id:8,type:"Volunteer",name:"Library Reading Helpers",desc:"Support younger readers through a supervised community program.",when:"After school · Sample schedule",where:"Community opportunity example",details:"A sample service opportunity involving reading support and literacy activities. A real program would specify age eligibility, required permissions, and volunteer training.",icon:"📚"}
+];
+let saved=JSON.parse(localStorage.getItem("checkedInSavedV2")||"[]"),activeFilter="All";
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="calendar")renderSaved();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderExplore()}));
+function card(x){let isSaved=saved.includes(x.id);return `<article class="card"><span class="tag">${x.icon} &nbsp;${x.type}</span><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(x.desc)}</p><div class="meta">${escapeHtml(x.when)}<br>${escapeHtml(x.where)}</div><div class="card-actions"><button class="save" onclick="toggleSave(${x.id})">${isSaved?"Saved ✓":"Save opportunity"}</button><button onclick="showDetails(${x.id})">View details</button></div></article>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderFeatured(){document.getElementById("featured").innerHTML=listings.slice(0,3).map(card).join("")}
+function renderExplore(){let q=(document.getElementById("exploreSearch").value||"").toLowerCase();let data=listings.filter(x=>(activeFilter==="All"||x.type===activeFilter)&&(`${x.name} ${x.desc} ${x.type} ${x.details}`).toLowerCase().includes(q));document.getElementById("allListings").innerHTML=data.length?data.map(card).join(""):'<div class="empty" style="grid-column:1/-1">No matching opportunities. Try another search.</div>'}
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("checkedInSavedV2",JSON.stringify(saved));renderFeatured();renderExplore();renderSaved()}
+function renderSaved(){let data=listings.filter(x=>saved.includes(x.id));document.getElementById("savedList").innerHTML=data.length?data.map(x=>`<div class="event-row"><div class="datebox">${x.icon}</div><div><b>${escapeHtml(x.name)}</b><br><small>${x.type} · ${escapeHtml(x.when)}</small></div><button class="filter" onclick="toggleSave(${x.id})">Remove</button></div>`).join(""):'<div class="empty">Nothing saved yet. Visit Explore and save an opportunity to see it here.</div>'}
+function searchFromHome(){let q=document.getElementById("homeSearch").value;showPage("explore");document.getElementById("exploreSearch").value=q;renderExplore()}
+function showDetails(id){let x=listings.find(v=>v.id===id);document.getElementById("modalContent").innerHTML=`<span class="tag">${x.icon} ${escapeHtml(x.type)}</span><h2 id="modalTitle">${escapeHtml(x.name)}</h2><p>${escapeHtml(x.details)}</p><p><b>When:</b> ${escapeHtml(x.when)}<br><b>Where:</b> ${escapeHtml(x.where)}</p><div class="notice">Sample listing only. Confirm event details with the school or organization before attending.</div><p><button class="primary" onclick="toggleSave(${x.id});closeModal()">Save opportunity</button></p>`;openModal()}
+function openTutorial(){document.getElementById("modalContent").innerHTML=`<h2 id="modalTitle">Welcome to CheckedIn</h2><p>Here is a quick guide to getting started.</p><div class="steps"><div class="step"><div class="num">1</div><div><b>Explore</b><br><small>Search opportunities or filter by clubs, volunteering, and events.</small></div></div><div class="step"><div class="num">2</div><div><b>View details</b><br><small>Open a listing to learn what it is about, when it happens, and where it is held.</small></div></div><div class="step"><div class="num">3</div><div><b>Save it</b><br><small>Save an opportunity you are interested in.</small></div></div><div class="step"><div class="num">4</div><div><b>Check your calendar</b><br><small>Find your saved opportunities in My Calendar.</small></div></div></div><p><button class="primary" onclick="closeModal();showPage('explore')">Start exploring</button></p>`;openModal()}
+function openModal(){document.getElementById("modalBackdrop").classList.add("open")}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("open")}
+function submitListing(){let name=document.getElementById("hostName").value.trim(),desc=document.getElementById("hostDesc").value.trim();if(!name||!desc){document.getElementById("hostMessage").innerHTML='<div class="notice">Please add an organization/event name and a short description to preview the listing.</div>';return}let x={id:"preview",type:document.getElementById("hostType").value,name,desc,when:document.getElementById("hostWhen").value||"Schedule not provided",where:document.getElementById("hostWhere").value||"Location not provided"};document.getElementById("hostMessage").innerHTML=`<div class="success"><b>Local preview created.</b><br>${escapeHtml(x.name)} · ${escapeHtml(x.type)}<br>${escapeHtml(x.when)} · ${escapeHtml(x.where)}<br><br>${escapeHtml(x.desc)}<br><small>This is not published or sent to anyone.</small></div>`}
+function saveProfile(){let p={name:studentName.value,school:studentSchool.value,interests:studentInterests.value};localStorage.setItem("checkedInProfileV2",JSON.stringify(p));document.getElementById("profileMessage").textContent="Profile saved in this browser for the prototype."}
+function loadProfile(){let p=JSON.parse(localStorage.getItem("checkedInProfileV2")||"{}");studentName.value=p.name||"";studentSchool.value=p.school||"";studentInterests.value=p.interests||""}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderFeatured();renderExplore();loadProfile();renderSaved();
+</script>
+</body>
+</html>
